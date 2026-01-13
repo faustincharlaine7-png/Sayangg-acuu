@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💙</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.bg_heart {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.message {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+    color: white;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.heart {
+    position: absolute;
+    bottom: -10px;
+    transform: rotate(45deg);
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -50%;
+    left: 0;
+}
+
+.heart::after {
+    left: -50%;
+    top: 0;
+}
+
+@keyframes love {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg_heart">
+    <div class="message"></div>
+</div>
+
+<audio id="backgroundMusic" loop>
+  <source src="looks-like-we-made-it.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+const messages = [
+    "Tap anywhere 🤍",
+    "Hey you… ❤️",
+    "Yes, you.",
+    "I made this just for you.",
+    "Tap again.",
+    "Don’t rush…",
+    "Just keep tapping.",
+    "I know you’re smiling.",
+    "Almost there.",
+    "Okay… listen.",
+    "There’s something I want to say.",
+    "You mean more to me than you know.",
+    "You make my heart feel safe.",
+    "And warm.",
+    "And happy.",
+    "This feeling is real.",
+    "Love you forever, my boys 💙"
+];
+
+let i = 0;
+
+function showMessage() {
+    $(".message").text(messages[i]);
+}
+
+$(".bg_heart").on("click", function () {
+    if (i < messages.length - 1) {
+        i++;
+        showMessage();
+    }
+});
+
+setInterval(() => {
+    let size = Math.random() * 40 + 10;
+    let left = Math.random() * 100;
+    let time = Math.random() * 5 + 5;
+
+    $(".bg_heart").append(
+        `<div class="heart" style="
+            width:${size}px;
+            height:${size}px;
+            left:${left}%;
+            background:pink;
+            animation:love ${time}s linear;
+        "></div>`
+    );
+
+    $(".heart").each(function(){
+        if ($(this).position().top < -100) $(this).remove();
+    });
+}, 500);
+
+showMessage();
+
+document.addEventListener("click", function startMusic() {
+    document.getElementById("backgroundMusic").play().catch(()=>{});
+    document.removeEventListener("click", startMusic);
+});
+</script>
+
+</body>
+</html>
